@@ -1,0 +1,23 @@
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def trail():
+    # Main trail page with lesson buttons
+    return render_template('trail.html')
+
+@app.route('/lesson/<int:lesson_id>')
+def lesson(lesson_id):
+    # Route to different lesson screens based on ID
+    if lesson_id == 1:
+        return render_template('lesson1.html')
+    elif lesson_id == 2:
+        return render_template('lesson2.html')
+    elif lesson_id == 3:
+        return render_template('lesson3.html')
+    else:
+        return "Lesson not found", 404
+
+if __name__ == '__main__':
+    app.run(debug=True)
